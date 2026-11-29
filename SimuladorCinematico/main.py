@@ -4,7 +4,7 @@ import math
 import sys
 from pathlib import Path
 
-from PyQt6.QtCore import QLocale, QPointF, Qt
+from PyQt6.QtCore import QPointF, Qt
 from PyQt6.QtGui import QBrush, QColor, QDoubleValidator, QPainter, QPen
 from PyQt6.QtWidgets import (
     QApplication,
@@ -107,13 +107,10 @@ class MainWindow(QMainWindow):
         main_layout = QVBoxLayout(central_widget)
         controls_layout = QHBoxLayout()
         lengths_layout = QFormLayout()
-        self.number_locale = QLocale()
         for name, value in (("L1 (fijo)", 100), ("L2 (manivela)", 40),
                             ("L3 (acoplador)", 120), ("L4 (balancín)", 80)):
             field = QLineEdit(str(value))
-            validator = QDoubleValidator(0.000001, 1_000_000, 6, field)
-            validator.setLocale(self.number_locale)
-            field.setValidator(validator)
+            field.setValidator(QDoubleValidator(0.000001, 1_000_000, 6, field))
             field.editingFinished.connect(self.update_linkage)
             self.length_fields[name.split()[0]] = field
             lengths_layout.addRow(f"{name}:", field)
@@ -151,12 +148,7 @@ class MainWindow(QMainWindow):
 
     def update_linkage(self) -> None:
         try:
-            lengths = []
-            for name in ("L1", "L2", "L3", "L4"):
-                length, valid = self.number_locale.toDouble(self.length_fields[name].text())
-                if not valid:
-                    raise ValueError(f"El valor de {name} no es un número válido.")
-                lengths.append(length)
+            lengths = [float(self.length_fields[name].text()) for name in ("L1", "L2", "L3", "L4")]
             if any(not math.isfinite(length) or length <= 0 for length in lengths):
                 raise ValueError("Ingresa longitudes positivas y finitas.")
             self.linkage = FourBarLinkage(*lengths)

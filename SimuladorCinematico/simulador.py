@@ -9,9 +9,9 @@ Nota: Este c√≥digo es propiedad intelectual del autor. Su uso no autorizado est√
 
 import sys
 import math
-from PyQt6.QtWidgets import QApplication, QMainWindow, QWidget, QVBoxLayout, QLabel
+from PyQt6.QtWidgets import QApplication, QMainWindow, QWidget, QVBoxLayout, QLabel, QPushButton
 from PyQt6.QtCore import Qt, QTimer, QPointF, QRect
-from PyQt6.QtGui import QPainter, QPen, QBrush, QColor, QFont
+from PyQt6.QtGui import QImage, QPainter, QPen, QBrush, QColor, QFont
 
 class FourBarSimulator(QWidget):
     def __init__(self):
@@ -149,8 +149,25 @@ class MainWindow(QMainWindow):
         # Simulador
         self.simulator = FourBarSimulator()
         layout.addWidget(self.simulator)
+
+        save_button = QPushButton("Guardar Evidencia PNG")
+        save_button.clicked.connect(self.guardar_evidencia)
+        layout.addWidget(save_button)
         
         self.setCentralWidget(central_widget)
+
+    def guardar_evidencia(self):
+        image = QImage(self.simulator.size(), QImage.Format.Format_ARGB32)
+        image.fill(Qt.GlobalColor.transparent)
+        painter = QPainter(image)
+        self.simulator.render(painter)
+        painter.end()
+
+        filename = "evidencia_mecanismo.png"
+        if image.save(filename, "PNG"):
+            self.statusBar().showMessage(f"Evidencia guardada: {filename}", 5000)
+        else:
+            self.statusBar().showMessage(f"No se pudo guardar la evidencia: {filename}", 5000)
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
