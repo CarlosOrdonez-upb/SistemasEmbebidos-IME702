@@ -72,6 +72,9 @@
 
 **3.1 Diseño geométrico de un mecanismo articulado**  
 Se diseñó un mecanismo de **cuatro barras tipo Manivela-Balancín**.  
+![Simulador](sources/simulador.gif)
+
+
 *Funcionamiento:* La manivela (eslabón de entrada) gira 360°, transmitiendo movimiento oscilante al balancín (eslabón de salida) a través del acoplador.  
 *Dimensiones seleccionadas:*
 - Eslabón 1 (Fijo / Bastidor): L₁ = 100 mm
