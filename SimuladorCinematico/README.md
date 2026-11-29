@@ -152,9 +152,12 @@ Donde:
 
 **Ejemplo:** Para un mecanismo de 4 barras con 4 juntas revolutas:
 
+
 $$
 GL = 3(4 - 1) - 2(4) - 0 = 9 - 8 = 1 \text{ GL}
 $$
+
+
 ---
 
 ## 🔧 Diseño del mecanismo
