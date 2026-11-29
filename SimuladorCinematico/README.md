@@ -8,7 +8,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![PyQt6](https://img.shields.io/badge/PyQt6-6.x-green?logo=qt&logoColor=white)](https://pypi.org/project/PyQt6/)
-[![Licencia](https://img.shields.io/badge/Licencia-MIT-yellow)](LICENSE)
+
 
 ---
 
@@ -77,7 +77,7 @@ pip install PyQt6
 
 4. Ejecuta el simulador:
    ```bash
-   python main.py
+   python simulador.py
    ```
 
 ---
@@ -87,11 +87,19 @@ pip install PyQt6
 Al iniciar la aplicación, se abrirá una ventana con el simulador del mecanismo de cuatro barras.
 
 - **Animación:** La manivela (eslabón de entrada) gira automáticamente a 360°.
-- **Controles (si están implementados):** Permiten modificar las longitudes de los eslabones, iniciar/pausar la animación o cambiar la velocidad.
-- **Panel de información:** Muestra los valores actuales de las longitudes, el cumplimiento de la condición de Grashof y los grados de libertad calculados.
-![Manivela](sources/manivela.jpg)
 
-> *Nota: Si tu versión del simulador no incluye controles interactivos, esta sección debe reflejar solo la visualización de la animación.*
+![Simulacion](sources/manivela1.gif)
+
+- **Controles:** Permiten modificar las longitudes de los eslabones, iniciar/pausar la animación o cambiar la velocidad.
+
+![Simulacion](sources/manivela2.gif)
+
+- **Panel de información:** Muestra los valores actuales de las longitudes, el cumplimiento de la condición de Grashof y los grados de libertad calculados.
+
+---
+## Nota de version anterior
+> El archivo main.py del simulador no incluye animacion animada, el movimiento de angulo es manual, podra usarse para saber exactamente en que angulo se encuentra
+![Simulacion](sources/main.png)
 
 ---
 
@@ -133,17 +141,20 @@ SimuladorCinematico/
 
 **Criterio de Kutzbach (mecanismos planos):**
 
-\[GL = 3(L - 1) - 2J_1 - J_2\]
+$$
+GL = 3(L - 1) - 2J_1 - J_2
+$$
 
 Donde:
-- L = número de eslabones.
-- J₁ = juntas de 1 grado de libertad (revolutas, prismáticas).
-- J₂ = juntas de 2 grados de libertad.
+- $L$ = número de eslabones.
+- $J_1$ = juntas de 1 grado de libertad (revolutas, prismáticas).
+- $J_2$ = juntas de 2 grados de libertad.
 
 **Ejemplo:** Para un mecanismo de 4 barras con 4 juntas revolutas:
 
-\[GL = 3(4 - 1) - 2(4) - 0 = 9 - 8 = 1 \text{ GL}\]
-
+$$
+GL = 3(4 - 1) - 2(4) - 0 = 9 - 8 = 1 \text{ GL}
+$$
 ---
 
 ## 🔧 Diseño del mecanismo
@@ -177,8 +188,8 @@ Donde s es el eslabón más corto, l el más largo, y p y q los otros dos.
 
 **Aplicación a nuestro diseño:**
 
-- s = 40 (L₂), l = 120 (L₃), p = 100 (L₁), q = 80 (L₄)
-- 40 + 120 ≤ 100 + 80 → 160 ≤ 180 ✅ **Se cumple Grashof.**
+- `s = 40` (L₂), `l = 120` (L₃), `p = 100` (L₁), `q = 80` (L₄)
+- `40 + 120 ≤ 100 + 80` → `160 ≤ 180` ✅ **Se cumple Grashof.**
 - Como el eslabón más corto (L₂) es adyacente al fijo (L₁), el mecanismo es **Manivela-Balancín**.
 
 ---
@@ -210,9 +221,15 @@ GL = 3(4 - 1) - 2(4) - 0 = 9 - 8 = 1 GL
 
 ---
 
-## 📄 Licencia
+ ## 📄Autor y licencia
 
-Este proyecto se distribuye bajo la licencia **MIT**. Consulta el archivo `LICENSE` para más detalles.
+© 2026 Jose Carlos Ordoñez Bravo, Proyecto: Sistemas Embebidos 
+
+**Todos los derechos reservados.**
+
+Este repositorio y su contenido (código fuente, diagramas, documentación y simulaciones) han sido desarrollados exclusivamente con fines académicos y evaluativos el proyecto **IME702 - Sistemas Embebidos**.
+
+Queda estrictamente prohibida su reproducción, distribución, modificación o uso comercial sin la autorización expresa y por escrito de los autores. El acceso a este repositorio no otorga ninguna licencia sobre las obras contenidas en él.
 
 ---
 
