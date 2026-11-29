@@ -187,9 +187,7 @@ Fijar distintos eslabones de la misma cadena genera mecanismos diferentes (bomba
 
 
 $$
-
 s + l \le p + q\
-
 $$
 
 
