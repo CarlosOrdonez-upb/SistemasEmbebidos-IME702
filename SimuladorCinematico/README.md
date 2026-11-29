@@ -185,7 +185,13 @@ Fijar distintos eslabones de la misma cadena genera mecanismos diferentes (bomba
 
 **Enunciado:** En un mecanismo de 4 barras, al menos un eslabón puede dar una vuelta completa si:
 
-\[s + l \le p + q\]
+
+$$
+
+s + l \le p + q\
+
+$$
+
 
 Donde s es el eslabón más corto, l el más largo, y p y q los otros dos.
 
