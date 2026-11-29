@@ -1,113 +1,221 @@
+
+# 🎡 Simulador Cinemático de Mecanismo Articulado
+
 ![Banner](sources/banner.jpg)
 
 
-# ANÁLISIS Y DISEÑO DE MECANISMO ARTICULADO
+**Análisis y diseño de un mecanismo de cuatro barras (Manivela-Balancín)**
 
-**Universidad Politécnica del Bicentenario**  
-**Ingeniería en Mecatrónica**  
-**Nombre del alumno:** Jose Carlos Ordoñez Bravo 
-**Matrícula:** 24033002  
-**Profesor:** Jorge Martinez Rivera
-**Silao, Gto. a 30 de noviembre de 2026.**
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![PyQt6](https://img.shields.io/badge/PyQt6-6.x-green?logo=qt&logoColor=white)](https://pypi.org/project/PyQt6/)
+[![Licencia](https://img.shields.io/badge/Licencia-MIT-yellow)](LICENSE)
 
 ---
 
-## PARTE 1. FUNDAMENTOS Y ELEMENTOS DE MECANISMOS
+## 📖 Descripción del proyecto
 
-**1.1 Concepto de mecanismo**  
-*Definición:* Conjunto de cuerpos rígidos conectados mediante juntas que tienen como propósito transmitir o transformar movimiento y fuerza.  
-*Ejemplos:* Mecanismo de biela-manivela en un motor, tijeras, limpiaparabrisas.
+Este repositorio contiene un **simulador interactivo** desarrollado en Python con PyQt6 para el análisis y visualización de un **mecanismo articulado de cuatro barras tipo Manivela-Balancín**.
 
+El simulador permite:
+- Visualizar la animación del mecanismo en tiempo real.
+- Verificar la condición de Grashof y el tipo de mecanismo resultante.
+- Calcular los grados de libertad mediante el criterio de Kutzbach.
+- Experimentar con las dimensiones de los eslabones y observar el comportamiento.
 
-**1.2 Concepto de máquina**  
-*Definición:* Dispositivo que utiliza energía para realizar un trabajo útil, compuesto por uno o varios mecanismos que transforman fuerzas y movimientos.  
-*Ejemplos:* Motor de combustión interna, torno CNC, robot industrial.
-
-**1.3 Concepto de eslabón y clasificación**  
-*Definición:* Cuerpo rígido que posee al menos dos nodos (puntos de unión con otros eslabones).  
-*Clasificación:* 
-- Binario (2 nodos), Ternario (3 nodos), Cuaternario (4 nodos).
-- Eslabón fijo (bastidor), eslabón de entrada (manivela), eslabón de salida (balancín) y acoplador.
-
-**1.4 Concepto de junta**  
-*Definición:* Conexión física entre dos o más eslabones que permite cierto grado de movimiento relativo entre ellos.  
-*Ejemplos:* Articulación revoluta (perno), corredera (pistón), junta esférica.
-
-**1.5 Concepto de cadena cinemática**  
-*Definición:* Conjunto de eslabones conectados por juntas formando una cadena cerrada o abierta.  
-*Ejemplos:* Cadena de una bicicleta (cerrada), brazo robótico antropomórfico (abierta).
-
-**1.6 Concepto de par cinemático**  
-*Definición:* Sinónimo de junta; clasificación de la conexión según el tipo de contacto y movimiento permitido.  
-*Clasificación:* Pares inferiores (contacto superficial, ej. revoluta, prismática) y pares superiores (contacto puntual o lineal, ej. levas, engranajes).
-
-**1.7 Concepto de mecanismo articulado y no articulado**  
-*Definición:* Los articulados usan exclusivamente pares inferiores (revolutos o prismáticos), mientras que los no articulados incluyen pares superiores (como mecanismos de levas o engranajes).  
-*Ejemplos:* Articulado: Mecanismo de 4 barras. No articulado: Sistema piñón-cremallera.
+> **Contexto académico:** Proyecto desarrollado para la asignatura de Sistemas Embebidos (IME702) de la Universidad Politécnica del Bicentenario, Ingeniería en Mecatrónica.
 
 ---
 
-## PARTE 2. CARACTERÍSTICAS DE LAS UNIONES Y GRADOS DE LIBERTAD
+## 📋 Tabla de contenidos
 
-**2.1 Características geométricas de las uniones**  
-*Definición:* Describen la forma y dimensiones físicas que permiten el acoplamiento.  
-*Ejemplos:* Diámetro del perno en una junta revoluta, longitud de la guía en una junta prismática.
-
-**2.2 Características cinemáticas de las uniones**  
-*Definición:* Describen los movimientos relativos permitidos (traslación, rotación) y las restricciones impuestas.  
-*Características:* Una junta revoluta permite 1 rotación y restringe 2 traslaciones.
-
-**2.3 Características cinéticas de las uniones**  
-*Definición:* Relacionadas con la transmisión de fuerzas y pares a través de la unión, incluyendo fricción y desgaste.  
-*Clasificación:* Uniones con fricción seca (Coulomb) o con lubricación hidrodinámica.
-
-**2.4 Concepto grados de libertad (GL) y su importancia**  
-*Definición:* Número de parámetros independientes necesarios para definir completamente la posición de un mecanismo.  
-*Fórmula (Kutzbach):* GL = 3(L - 1) - 2J₁ - J₂  
-*Importancia:* Determina cuántos actuadores (motores) se necesitan para controlar el mecanismo de forma determinista.
-
-**2.5 Criterio de Kutzbach y su importancia**  
-*Definición:* Fórmula general para calcular los grados de libertad de un mecanismo plano.  
-*Ejemplo de aplicación:* Para 4 eslabones (L=4) y 4 juntas revolutas (J₁=4, J₂=0): GL = 3(4-1) - 2(4) = 9 - 8 = 1 GL.
+1. [Requisitos](#-requisitos)
+2. [Instalación](#-instalación)
+3. [Uso](#-uso)
+4. [Estructura del proyecto](#-estructura-del-proyecto)
+5. [Fundamentos teóricos](#-fundamentos-teóricos)
+6. [Diseño del mecanismo](#-diseño-del-mecanismo)
+7. [Cálculos y resultados](#-cálculos-y-resultados)
+8. [Autor](#-autor)
+9. [Licencia](#-licencia)
 
 ---
 
-## PARTE 3. DISEÑO DE MECANISMO ARTICULADO
+## ⚙️ Requisitos
 
-**3.1 Diseño geométrico de un mecanismo articulado**  
-Se diseñó un mecanismo de **cuatro barras tipo Manivela-Balancín**.  
+- Python 3.10 o superior.
+- PyQt6 (interfaz gráfica).
+- (Opcional) Entorno virtual para aislar dependencias.
+
+```bash
+# Instalar PyQt6
+pip install PyQt6
+```
+
+---
+
+## 🚀 Instalación
+
+1. Clona este repositorio:
+   ```bash
+   git clone https://github.com/CarlosOrdonez-upb/SistemasEmbebidos-IME702/SimuladorCinematico
+
+   ```
+
+2. (Recomendado) Crea y activa un entorno virtual:
+   ```bash
+   python -m venv venv
+   # En Windows:
+   venv\Scripts\activate
+   # En Linux/macOS:
+   source venv/bin/activate
+   ```
+
+3. Instala las dependencias:
+   ```bash
+   pip install PyQt6
+   ```
+
+4. Ejecuta el simulador:
+   ```bash
+   python main.py
+   ```
+
+---
+
+## 🎮 Uso
+
+Al iniciar la aplicación, se abrirá una ventana con el simulador del mecanismo de cuatro barras.
+
+- **Animación:** La manivela (eslabón de entrada) gira automáticamente a 360°.
+- **Controles (si están implementados):** Permiten modificar las longitudes de los eslabones, iniciar/pausar la animación o cambiar la velocidad.
+- **Panel de información:** Muestra los valores actuales de las longitudes, el cumplimiento de la condición de Grashof y los grados de libertad calculados.
+![Manivela](sources/manivela.jpg)
+
+> *Nota: Si tu versión del simulador no incluye controles interactivos, esta sección debe reflejar solo la visualización de la animación.*
+
+---
+
+## 📂 Estructura del proyecto
+
+```text
+SimuladorCinematico/
+├── main.py                 # Punto de entrada de la aplicación
+├── simulador.py            # Lógica del mecanismo y animación
+├── sources/                # Recursos gráficos e imágenes
+│   ├── banner.jpg
+│   └── simulador.gif
+├── README.md               # Este archivo
+└── requirements.txt        # Dependencias (si existe)
+```
+
+*(Ajusta esta estructura según los archivos reales de tu repositorio).*
+
+---
+
+## 📚 Fundamentos teóricos
+
+### 1. Conceptos básicos de mecanismos
+
+- **Mecanismo:** Conjunto de cuerpos rígidos conectados mediante juntas que transmiten o transforman movimiento y fuerza. Ejemplos: biela-manivela, tijeras, limpiaparabrisas.
+- **Máquina:** Dispositivo que utiliza energía para realizar un trabajo útil, compuesto por uno o varios mecanismos. Ejemplos: motor de combustión, torno CNC, robot industrial.
+- **Eslabón:** Cuerpo rígido con al menos dos nodos. Se clasifican en binarios (2 nodos), ternarios (3 nodos) y cuaternarios (4 nodos). Por función: fijo (bastidor), entrada (manivela), salida (balancín) y acoplador.
+- **Junta (par cinemático):** Conexión física que permite cierto movimiento relativo. Ejemplos: articulación revoluta (perno), corredera (pistón), junta esférica.
+- **Cadena cinemática:** Conjunto de eslabones unidos por juntas. Puede ser cerrada (bicicleta) o abierta (brazo robótico).
+- **Par inferior vs. par superior:** Los pares inferiores tienen contacto superficial (revoluta, prismática); los superiores, contacto puntual o lineal (levas, engranajes).
+- **Mecanismo articulado:** Usa exclusivamente pares inferiores. **No articulado:** incluye pares superiores (ej. piñón-cremallera).
+
+### 2. Uniones y grados de libertad
+
+- **Características geométricas:** Forma y dimensiones del acoplamiento (diámetro de perno, longitud de guía).
+- **Características cinemáticas:** Movimientos permitidos y restricciones. Una junta revoluta permite 1 rotación y restringe 2 traslaciones.
+- **Características cinéticas:** Transmisión de fuerzas y pares, fricción y desgaste (fricción seca o lubricación hidrodinámica).
+- **Grados de libertad (GL):** Número de parámetros independientes para definir la posición del mecanismo. Determinan cuántos actuadores se necesitan.
+
+**Criterio de Kutzbach (mecanismos planos):**
+
+\[GL = 3(L - 1) - 2J_1 - J_2\]
+
+Donde:
+- L = número de eslabones.
+- J₁ = juntas de 1 grado de libertad (revolutas, prismáticas).
+- J₂ = juntas de 2 grados de libertad.
+
+**Ejemplo:** Para un mecanismo de 4 barras con 4 juntas revolutas:
+
+\[GL = 3(4 - 1) - 2(4) - 0 = 9 - 8 = 1 \text{ GL}\]
+
+---
+
+## 🔧 Diseño del mecanismo
+
+Se diseñó un mecanismo de **cuatro barras tipo Manivela-Balancín**.
+
 ![Simulador](sources/simulador.gif)
 
+**Funcionamiento:** La manivela (eslabón de entrada) gira 360° y transmite movimiento oscilante al balancín (eslabón de salida) a través del acoplador.
 
-*Funcionamiento:* La manivela (eslabón de entrada) gira 360°, transmitiendo movimiento oscilante al balancín (eslabón de salida) a través del acoplador.  
-*Dimensiones seleccionadas:*
-- Eslabón 1 (Fijo / Bastidor): L₁ = 100 mm
-- Eslabón 2 (Manivela / Entrada): L₂ = 40 mm
-- Eslabón 3 (Acoplador): L₃ = 120 mm
-- Eslabón 4 (Balancín / Salida): L₄ = 80 mm
+**Dimensiones seleccionadas:**
 
-**3.2 Inversión cinemática**  
-*Concepto:* Obtención de diferentes mecanismos fijando distintos eslabones de la misma cadena cinemática, sin cambiar las longitudes relativas.  
-*Importancia:* Permite generar múltiples funcionalidades (ej. bomba de mano, motor de combustión) a partir del mismo conjunto de piezas.
+| Eslabón | Función | Longitud (mm) |
+| :--- | :--- | :--- |
+| L₁ | Fijo / Bastidor | 100 |
+| L₂ | Manivela / Entrada | 40 |
+| L₃ | Acoplador | 120 |
+| L₄ | Balancín / Salida | 80 |
 
-**3.3 Ley de Grashof: interpretación y aplicación**  
-*Concepto:* En un mecanismo de 4 barras, al menos un eslabón podrá dar una vuelta completa si la suma del eslabón más corto (s) y el más largo (l) es menor o igual a la suma de los otros dos (p + q).  
-*Fórmula:* s + l ≤ p + q  
-*Aplicación al diseño:* 
+### Inversión cinemática
+
+Fijar distintos eslabones de la misma cadena genera mecanismos diferentes (bomba de mano, motor de combustión, etc.) sin cambiar las longitudes relativas.
+
+### Ley de Grashof
+
+**Enunciado:** En un mecanismo de 4 barras, al menos un eslabón puede dar una vuelta completa si:
+
+\[s + l \le p + q\]
+
+Donde s es el eslabón más corto, l el más largo, y p y q los otros dos.
+
+**Aplicación a nuestro diseño:**
+
 - s = 40 (L₂), l = 120 (L₃), p = 100 (L₁), q = 80 (L₄)
-- 40 + 120 ≤ 100 + 80  →  160 ≤ 180. **Se cumple la condición de Grashof.**
+- 40 + 120 ≤ 100 + 80 → 160 ≤ 180 ✅ **Se cumple Grashof.**
 - Como el eslabón más corto (L₂) es adyacente al fijo (L₁), el mecanismo es **Manivela-Balancín**.
 
-**3.4 Determinación de los grados de libertad**  
-Usando el criterio de Kutzbach para mecanismos planos:
-- L (eslabones) = 4
-- J₁ (juntas con 1 GL, revolutas) = 4
-- J₂ (juntas con 2 GL) = 0
-- GL = 3(4 - 1) - 2(4) - 0 = 9 - 8 = **1 Grado de Libertad**.  
-*Conclusión:* El mecanismo requiere un solo actuador (la manivela) para moverse de forma controlada.
+---
 
-**3.5 Construcción del mecanismo articulado**  
-*(Nota para el alumno: Aquí pega una captura de pantalla de tu simulador en PyQt6 mostrando el mecanismo y las dimensiones).*
+## 🧮 Cálculos y resultados
 
+**Grados de libertad (Kutzbach):**
 
-**
+```text
+L = 4 (eslabones)
+J₁ = 4 (juntas revolutas)
+J₂ = 0
+
+GL = 3(4 - 1) - 2(4) - 0 = 9 - 8 = 1 GL
+```
+
+**Conclusión:** El mecanismo requiere un solo actuador (la manivela) para moverse de forma controlada.
+
+---
+
+## 👤 Autor
+
+**Jose Carlos Ordoñez Bravo**
+- Matrícula: 24033002
+- Ingeniería en Mecatrónica
+- Universidad Politécnica del Bicentenario
+- Profesor: Jorge Martinez Rivera
+- Silao, Guanajuato, México. Noviembre 2026.
+
+---
+
+## 📄 Licencia
+
+Este proyecto se distribuye bajo la licencia **MIT**. Consulta el archivo `LICENSE` para más detalles.
+
+---
+
+## 🤝 Contribuciones
+
+Las contribuciones son bienvenidas. Si deseas mejorar el simulador o la documentación, abre un *issue* o envía un *pull request*.
