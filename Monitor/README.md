@@ -3,7 +3,6 @@
 ![Python](https://img.shields.io/badge/Python-3.10+-blue)
 ![PyQt6](https://img.shields.io/badge/PyQt6-6.4-green)
 ![ESP32](https://img.shields.io/badge/ESP32-AD8232-orange)
-![Licencia](https://img.shields.io/badge/Licencia-MIT-yellow)
 
 ![Banner](images/banner.jpg)
 
