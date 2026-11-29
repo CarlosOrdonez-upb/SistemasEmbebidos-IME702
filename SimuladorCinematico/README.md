@@ -1,9 +1,13 @@
+![Banner](sources/banner.jpg)
+
+
 # ANÁLISIS Y DISEÑO DE MECANISMO ARTICULADO
 
 **Universidad Politécnica del Bicentenario**  
 **Ingeniería en Mecatrónica**  
-**Nombre del alumno:** Ordonez Bravo José Carlos  
+**Nombre del alumno:** Jose Carlos Ordoñez Bravo 
 **Matrícula:** 24033002  
+**Profesor:** Jorge Martinez Rivera
 **Silao, Gto. a 30 de noviembre de 2026.**
 
 ---
